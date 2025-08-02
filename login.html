@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Cairo Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#00a0af',
+              200: '#33b8c5',
+              100: '#a4e2e9',
+            },
+            secondary: {
+              DEFAULT: '#F2672A',
+              200: '#f98c5a',
+              100: '#fcb899',
+            },
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-sans bg-gray-100 dark:bg-gray-900 min-h-screen flex items-center justify-center transition-colors duration-500">
+
+  <div class="w-full max-w-md bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-8 space-y-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white">تسجيل الدخول</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">مرحباً بك، الرجاء إدخال بياناتك</p>
+    </div>
+
+    <form action="#" method="POST" class="space-y-5">
+      <!-- اسم المستخدم -->
+      <div>
+        <label for="username" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">اسم المستخدم</label>
+        <div class="relative">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            placeholder="أدخل اسم المستخدم"
+            class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <i class="fa fa-user absolute left-3 top-3 text-gray-400 dark:text-gray-300"></i>
+        </div>
+      </div>
+
+      <!-- كلمة المرور -->
+      <div>
+        <label for="password" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">كلمة المرور</label>
+        <div class="relative">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            placeholder="أدخل كلمة المرور"
+            class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <i class="fa fa-lock absolute left-3 top-3 text-gray-400 dark:text-gray-300"></i>
+        </div>
+      </div>
+
+      <!-- التذكير -->
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+          <input type="checkbox" class="rounded border-gray-300 dark:border-gray-600 focus:ring-primary" />
+          تذكرني
+        </label>
+        <a href="#" class="text-primary hover:underline">نسيت كلمة المرور؟</a>
+      </div>
+
+      <!-- زر الدخول -->
+      <button 
+        type="submit"
+        class="w-full py-3 bg-primary hover:bg-primary-200 text-white font-semibold rounded-lg transition duration-300 shadow-md"
+      ><a href="index.html">
+        تسجيل الدخول</a>
+      </button>
+    </form>
+  </div>
+
+  <!-- زر الوضع الداكن -->
+  <button
+    id="darkToggle"
+    class="fixed bottom-6 left-6 bg-primary text-white rounded-full p-3 shadow-lg hover:bg-primary-200 transition-colors duration-300"
+    aria-label="تبديل الوضع الداكن"
+    title="تبديل الوضع الداكن"
+  >
+    <svg id="darkIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 3v1m0 16v1m8.485-8.485l-.707.707M4.222 4.222l-.707.707M21 12h-1M4 12H3m16.485 4.485l-.707-.707M4.222 19.778l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+  </button>
+
+  <!-- الوضع الداكن سكربت -->
+  <script>
+    const darkToggle = document.getElementById('darkToggle');
+    const darkIcon = document.getElementById('darkIcon');
+    const html = document.documentElement;
+
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      html.classList.add('dark');
+      setIcon('sun');
+    }
+
+    darkToggle.addEventListener('click', () => {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('darkMode', 'disabled');
+        setIcon('moon');
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('darkMode', 'enabled');
+        setIcon('sun');
+      }
+    });
+
+    function setIcon(mode) {
+      darkIcon.innerHTML = mode === 'sun'
+        ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 3v1m0 16v1m8.485-8.485l-.707.707M4.222 4.222l-.707.707M21 12h-1M4 12H3m16.485 4.485l-.707-.707M4.222 19.778l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>`
+        : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>`;
+    }
+  </script>
+</body>
+</html>

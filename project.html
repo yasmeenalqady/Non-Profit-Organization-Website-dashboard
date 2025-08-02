@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المشاريع</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#00a0af',
+              200: '#00a0af',
+              100: '#33b8c5',
+            },
+            secondary: {
+              DEFAULT: '#F2672A',
+              200: '#F2672A',
+              100: '#f98c5a',
+            },
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    @media (max-width: 768px) {
+      table {
+        font-size: 13px;
+      }
+      td i,
+      td button i {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-200 dark:bg-gray-900 font-sans transition-colors duration-500">
+
+  <div class="flex flex-col md:flex-row min-h-screen">
+    <!-- الهيدر في الجوال -->
+    <header class="md:hidden fixed top-0 left-0 right-0 z-50 bg-primary h-16 flex items-center px-4 shadow-lg">
+      <button id="menuBtn" class="text-white rounded focus:outline-none" aria-label="فتح القائمة">
+        <i class="fa-solid fa-bars text-3xl"></i>
+      </button>
+    </header>
+
+    <!-- القائمة المنسدلة في الجوال -->
+    <nav id="mobileMenu" class="fixed top-0 right-0 left-0 bg-primary text-white z-40 md:hidden transform -translate-y-full transition-transform duration-300 ease-in-out shadow-lg">
+      
+      <ul class="flex flex-col gap-2 p-4 pt-20 text-base font-medium">
+        <li class="flex items-center gap-4 rounded px-4 py-3 hover:bg-cyan-700">
+        <i class="fa-solid fa-gauge"></i><span>لوحة التحكم</span>
+        </li>
+
+        <li class="flex items-center gap-4 rounded px-4 py-3 hover:bg-cyan-700">
+          <i class="fa-solid fa-tasks"></i><span>المشاريع</span>
+        </li>
+        <li class="flex items-center gap-4 rounded px-4 py-3 hover:bg-cyan-700 active" style="border-right: 4px solid #FF6C00;">
+          <i class="fa-solid fa-users"></i><span>المستخدمين</span>
+        </li>
+        <li class="flex items-center gap-4 rounded px-4 py-3 hover:bg-cyan-700">
+          <i class="fa-solid fa-chart-line"></i><span>التقارير</span>
+        </li>
+        <li class="flex items-center gap-4 rounded px-4 py-3 hover:bg-cyan-700">
+          <i class="fa-solid fa-calendar-days"></i><span>التقويم</span>
+        </li>
+        <li class="flex items-center gap-4 rounded px-4 py-3 hover:bg-cyan-700">
+          <i class="fa-solid fa-cogs"></i><span>الإعدادات</span>
+        </li>
+        <li class="flex items-center gap-4 mt-10 rounded px-4 py-3 hover:bg-cyan-700">
+          <i class="fa-solid fa-right-from-bracket"></i><span>تسجيل الخروج</span>
+        </li>
+      </ul>
+    </nav>
+
+<!-- الشريط الجانبي -->
+<aside id="sidebar" class="group fixed top-0 right-0 h-screen w-20 hover:w-64 bg-primary text-white py-6 px-4 flex-col gap-8 transition-all duration-300 ease-in-out overflow-hidden shadow-lg z-40 hidden md:flex">
+  <nav class="flex flex-col flex-grow group">
+    <div class="flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700">
+      <i class="fa-solid fa-gauge text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">لوحة التحكم</span>
+    </div>
+    <div class="flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700 border-r-4 border-secondary">
+      <i class="fa-solid fa-tasks text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">المشاريع</span>
+    </div>
+    <div class="flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700">
+      <i class="fa-solid fa-users text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">المستخدمين</span>
+    </div>
+    <div class="flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700">
+      <i class="fa-solid fa-chart-line text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">التقارير</span>
+    </div>
+    <div class="flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700">
+      <i class="fa-solid fa-calendar-days text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">التقويم</span>
+    </div>
+    <div class="flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700">
+      <i class="fa-solid fa-cogs text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">الإعدادات</span>
+    </div>
+    <div class="mt-auto flex items-center gap-4 cursor-pointer px-4 py-3 hover:bg-cyan-700">
+      <i class="fa-solid fa-right-from-bracket text-xl"></i>
+      <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">تسجيل الخروج</span>
+    </div>
+  </nav>
+</aside>
+
+
+   <main
+  id="mainContent"
+  class="transition-all duration-300
+        
+         mr-0 md:mr-20
+         group-[.hover]:md:mr-64
+         dark:bg-gray-900 dark:text-white bg-white text-black
+         max-w-full
+         px-4
+         pt-20 md:pt-2
+         "
+>
+
+      <!-- رأس الصفحة -->
+   <div
+  class="bg-white dark:bg-gray-800 p-4 rounded shadow mb-6 transition-colors duration-500 flex items-end justify-between"
+>
+  <div class="text-right flex-1">
+    <h1 class="text-2xl font-bold">المشاريع</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400">مرحباً بعودتك</p>
+  </div>
+  <div class="flex-shrink-0 ml-4">
+    <img src="https://i.pravatar.cc/100?img=13" alt="صورة المستخدم" class="w-12 h-12 rounded-full object-cover border-2 border-primary" />
+  </div>
+</div>
+
+
+   <!-- أزرار التحكم -->
+<div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-3 px-4 relative font-sans" dir="rtl">
+
+<div class="relative w-full sm:w-64" dir="rtl">
+  <input 
+    type="text" 
+    id="searchInput" 
+    placeholder="ابحث هنا..." 
+    class="border border-gray-300 dark:border-gray-600 rounded pr-10 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primary transition text-right bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+  />
+  <!-- أيقونة البحث داخل حقل الإدخال -->
+  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+    <svg class="w-5 h-5 text-gray-400 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+    </svg>
+  </div>
+</div>
+
+  <!-- زر إضافة على اليمين -->
+  <button onclick="openModal('add')" class="bg-secondary hover:bg-secondary-200 text-white px-4 py-2 rounded w-full sm:w-auto flex items-center justify-center gap-2 transition">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+    </svg>
+    
+  </button>
+
+</div>
+
+
+
+
+
+<div class="bg-white dark:bg-gray-800 rounded shadow py-4 px-4">
+  <!-- العنوان والزر في سطر واحد -->
+  <div class="flex flex-row justify-between items-center mb-6 px-1 relative">
+  
+    <h2 class="text-right font-extrabold text-xl">بيانات المشاريع</h2>
+    <!-- زر الفلترة في اليسار -->
+    <div class="relative">
+      <button id="filterBtn" class="bg-primary hover:bg-primary-200 text-white px-4 py-2 rounded flex items-center gap-2 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L15 13.414V19a1 1 0 01-1.447.894l-4-2A1 1 0 019 17v-3.586L3.293 6.707A1 1 0 013 6V4z" />
+        </svg>
+        
+      </button>
+
+      <!-- قائمة الفلترة تظهر أسفل الزر -->
+      <div id="filterMenu"
+        class="hidden absolute left-0 mt-2 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-20 p-4 text-sm text-gray-900 dark:text-gray-100">
+
+        <!-- من وإلى تاريخ -->
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <div>
+            <label class="block mb-1 font-medium">من تاريخ</label>
+            <input id="filterDateFrom" type="date"
+              class="w-full border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition" />
+          </div>
+          <div>
+            <label class="block mb-1 font-medium">إلى تاريخ</label>
+            <input id="filterDateTo" type="date"
+              class="w-full border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition" />
+          </div>
+        </div>
+
+        <!-- الحالة -->
+        <div class="mb-3">
+          <label class="block mb-1 font-medium">الحالة</label>
+          <select id="filterStatus"
+            class="w-full border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition">
+            <option value="">كل الحالات</option>
+            <option>جاري التنفيذ</option>
+            <option>تحت المراجعة</option>
+            <option>مكتمل</option>
+          </select>
+        </div>
+
+        <!-- القسم -->
+        <div class="mb-3">
+          <label class="block mb-1 font-medium">القسم</label>
+          <select id="filterDepartment"
+            class="w-full border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition">
+            <option value="">كل الأقسام</option>
+            <option>تقنية المعلومات</option>
+            <option>الاتصالات</option>
+            <option>الموارد البشرية</option>
+            <option>المبيعات</option>
+          </select>
+        </div>
+
+        <!-- الأزرار -->
+        <div class="mt-4 flex justify-between gap-2">
+          <button onclick="applyFilter()"
+            class="flex-1 bg-primary hover:bg-primary-200 text-white rounded px-3 py-1 transition">
+            تطبيق الفلاتر
+          </button>
+          <button onclick="clearFilter()"
+            class="flex-1 bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-200 rounded px-3 py-1 transition">
+            مسح
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- بقية الجدول والبيانات كما هي دون تعديل -->
+
+
+ <div class="overflow-x-auto max-w-full mt-20 md:mt-4 bg-white dark:bg-gray-800 p-4 rounded-lg shadow-lg">
+
+   <table id="projectsTable" class="min-w-[700px] w-full table-fixed text-sm md:text-base text-right border-collapse">
+ <thead>
+  <tr class="bg-primary text-white text-sm">
+    <th class="px-2 py-1 w-8">#</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words">اسم المشروع</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words">مدير المشروع</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words hidden md:table-cell">المجال</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words hidden md:table-cell">تاريخ البداية</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words hidden md:table-cell">تاريخ الانتهاء</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words hidden lg:table-cell">الحالة</th>
+    <th class="px-2 py-1 whitespace-nowrap break-words">الإجراءات</th>
+  </tr>
+</thead>
+<tbody>
+
+  <!-- الصف الأول -->
+  <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">1</td>
+    <td class="px-2 py-1 break-words">تطوير نظام إدارة الموارد</td>
+    <td class="px-2 py-1 break-words">سارة محمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">تقنية المعلومات</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-03-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">30-09-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+  </tr>
+ <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">1</td>
+    <td class="px-2 py-1 break-words">تطوير نظام إدارة الموارد</td>
+    <td class="px-2 py-1 break-words">سارة محمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">تقنية المعلومات</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-03-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">30-09-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+  </tr> <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">1</td>
+    <td class="px-2 py-1 break-words">تطوير نظام إدارة الموارد</td>
+    <td class="px-2 py-1 break-words">سارة محمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">تقنية المعلومات</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-03-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">30-09-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+  </tr> <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">1</td>
+    <td class="px-2 py-1 break-words">تطوير نظام إدارة الموارد</td>
+    <td class="px-2 py-1 break-words">سارة محمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">تقنية المعلومات</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-03-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">30-09-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+  </tr> <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">1</td>
+    <td class="px-2 py-1 break-words">تطوير نظام إدارة الموارد</td>
+    <td class="px-2 py-1 break-words">سارة محمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">تقنية المعلومات</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-03-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">30-09-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+  </tr>
+   <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">1</td>
+    <td class="px-2 py-1 break-words">تطوير نظام إدارة الموارد</td>
+    <td class="px-2 py-1 break-words">سارة محمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">تقنية المعلومات</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-03-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">30-09-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+ </tr>
+
+  <!-- الصف الثالث -->
+  <tr class="border-b border-gray-300 dark:border-gray-700 border-b-[0.5px]">
+    <td class="px-2 py-1 text-center">3</td>
+    <td class="px-2 py-1 break-words">نظام الحضور والانصراف</td>
+    <td class="px-2 py-1 break-words">نورة أحمد</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">الموارد البشرية</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">10-01-2025</td>
+    <td class="px-2 py-1 break-words hidden md:table-cell">01-07-2025</td>
+    <td class="px-2 py-1 break-words hidden lg:table-cell text-green-600">جاري التنفيذ</td>
+    <td class="px-2 py-1 flex flex-row-reverse gap-1 justify-end">
+      <button class="hover:bg-gray-300 text-green-600 hover:text-green-800 p-1 rounded">
+        <i class="fa-solid fa-pen-to-square text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-red-600 hover:text-red-800 p-1 rounded">
+        <i class="fa-solid fa-trash text-xl"></i>
+      </button>
+      <button class="hover:bg-gray-300 text-blue-600 hover:text-blue-800 p-1 rounded">
+        <i class="fa-solid fa-info-circle text-xl"></i>
+      </button>
+    </td>
+  </tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+        <!-- أزرار التصفح -->
+        <div class="flex justify-center gap-2 mt-6">
+          <button class="w-8 h-8 bg-secondary text-white hover:bg-secondary-200 flex items-center justify-center text-xs md:text-sm rounded-sm"><i class="fas fa-chevron-right"></i></button>
+          <button class="w-8 h-8 bg-primary text-white hover:bg-primary-200 flex items-center justify-center text-xs md:text-sm rounded-sm"><i class="fas fa-chevron-left"></i></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- زر الوضع الداكن -->
+  <button id="darkModeToggle" class="fixed bottom-4 left-4 z-50 w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-primary dark:bg-primary text-white shadow hover:shadow-lg transition-all duration-300 hover:scale-110" aria-label="تبديل الوضع الداكن" title="تبديل الوضع الداكن">
+    <i id="darkModeIcon" class="fa-solid fa-moon text-lg"></i>
+  </button>
+
+
+
+
+  <!-- موديل إضافة مشروع -->
+<div id="addModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white dark:bg-gray-800 w-full max-w-lg mx-4 rounded-lg shadow-lg p-6 relative" onclick="event.stopPropagation()">
+    <button onclick="closeAddModal()" class="absolute top-2 left-2 text-gray-400 hover:text-gray-700 text-3xl font-bold" aria-label="إغلاق المودال">&times;</button>
+    <h2 class="text-xl font-bold mb-4 text-center text-gray-800 dark:text-white">إضافة مشروع جديد</h2>
+
+    <form id="addProjectForm" class="text-right text-gray-900 dark:text-gray-100" onsubmit="submitProject(event)" enctype="multipart/form-data">
+      <input type="hidden" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="projectName" class="block mb-1 font-semibold">اسم المشروع</label>
+          <input id="projectName" type="text" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="projectManager" class="block mb-1 font-semibold">مدير المشروع</label>
+          <input id="projectManager" type="text" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="projectField" class="block mb-1 font-semibold">المجال</label>
+          <input id="projectField" type="text" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="startDate" class="block mb-1 font-semibold">تاريخ البداية</label>
+          <input id="startDate" type="date" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="endDate" class="block mb-1 font-semibold">تاريخ الانتهاء</label>
+          <input id="endDate" type="date" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="projectStatus" class="block mb-1 font-semibold">الحالة</label>
+          <select id="projectStatus" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700">
+            <option value="">اختر الحالة</option>
+            <option value="جاري التنفيذ">جاري التنفيذ</option>
+            <option value="تحت المراجعة">تحت المراجعة</option>
+            <option value="مكتمل">مكتمل</option>
+            <option value="مؤجل">مؤجل</option>
+          </select>
+        </div>
+
+        <!-- حقل الصورة بعرض كامل -->
+        <div class="sm:col-span-2">
+          <label for="projectImage" class="block mb-1 font-semibold">صورة المشروع</label>
+          <input id="projectImage" type="file" accept="image/*" class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-200">إلغاء</button>
+        <button type="submit" class="px-4 py-2 rounded bg-secondary hover:bg-secondary-200 text-white">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!--  تعديل -->
+  <!-- موديل تعديل مشروع -->
+<div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white dark:bg-gray-800 w-full max-w-lg mx-4 rounded-lg shadow-lg p-6 relative" onclick="event.stopPropagation()">
+    <button onclick="closeEditModal()" class="absolute top-2 left-2 text-gray-400 hover:text-gray-700 text-3xl font-bold" aria-label="إغلاق المودال">&times;</button>
+    <h2 class="text-xl font-bold mb-4 text-center text-gray-800 dark:text-white">تعديل بيانات المشروع</h2>
+
+    <form id="editProjectForm" class="text-right text-gray-900 dark:text-gray-100" onsubmit="submitEditProject(event)" enctype="multipart/form-data">
+      <input type="hidden" id="editRowIndex" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="editProjectName" class="block mb-1 font-semibold">اسم المشروع</label>
+          <input id="editProjectName" type="text" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="editProjectManager" class="block mb-1 font-semibold">مدير المشروع</label>
+          <input id="editProjectManager" type="text" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="editProjectField" class="block mb-1 font-semibold">المجال</label>
+          <input id="editProjectField" type="text" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="editStartDate" class="block mb-1 font-semibold">تاريخ البداية</label>
+          <input id="editStartDate" type="date" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="editEndDate" class="block mb-1 font-semibold">تاريخ الانتهاء</label>
+          <input id="editEndDate" type="date" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+
+        <div>
+          <label for="editProjectStatus" class="block mb-1 font-semibold">الحالة</label>
+          <select id="editProjectStatus" required class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700">
+            <option value="">اختر الحالة</option>
+            <option value="جاري التنفيذ">جاري التنفيذ</option>
+            <option value="تحت المراجعة">تحت المراجعة</option>
+            <option value="مكتمل">مكتمل</option>
+            <option value="مؤجل">مؤجل</option>
+          </select>
+        </div>
+
+        <!-- حقل الصورة بعرض كامل -->
+        <div class="sm:col-span-2">
+          <label for="editProjectImage" class="block mb-1 font-semibold">صورة المشروع</label>
+          <input id="editProjectImage" type="file" accept="image/*" class="w-full rounded border border-gray-300 dark:border-gray-600 p-2 bg-white dark:bg-gray-700" />
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-200">إلغاء</button>
+        <button type="submit" class="px-4 py-2 rounded bg-primary hover:bg-primary-200 text-white">حفظ التعديلات</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+<!--  عرض -->
+
+
+<!-- موديل عرض تفاصيل المشروع -->
+<div id="viewModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white dark:bg-gray-800 w-full max-w-md mx-4 rounded-lg shadow-lg p-6 relative" onclick="event.stopPropagation()">
+    <button onclick="closeViewModal()" class="absolute top-2 left-2 text-gray-400 hover:text-gray-700 text-3xl font-bold" aria-label="إغلاق المودال">&times;</button>
+    <h2 class="text-xl font-bold mb-6 text-center text-gray-800 dark:text-white">تفاصيل المشروع</h2>
+
+    <div class="space-y-4 text-right text-gray-900 dark:text-gray-100">
+      <div><span class="font-semibold">اسم المشروع: </span><span id="viewProjectName"></span></div>
+      <div><span class="font-semibold">مدير المشروع: </span><span id="viewProjectManager"></span></div>
+      <div><span class="font-semibold">المجال: </span><span id="viewProjectField"></span></div>
+      <div><span class="font-semibold">تاريخ البداية: </span><span id="viewStartDate"></span></div>
+      <div><span class="font-semibold">تاريخ الانتهاء: </span><span id="viewEndDate"></span></div>
+      <div><span class="font-semibold">الحالة: </span><span id="viewProjectStatus"></span></div>
+
+      <!-- عرض صورة المشروع -->
+      <div>
+        <span class="font-semibold">صورة المشروع: </span>
+        <img id="viewProjectImage" src="" alt="صورة المشروع" class="mt-2 max-w-full h-auto rounded border border-gray-300 dark:border-gray-600" />
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <button onclick="closeViewModal()" class="px-6 py-2 rounded bg-primary hover:bg-primary-200 text-white">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('-translate-y-full');
+    });
+
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      html.classList.add('dark');
+      darkModeToggle.innerHTML = '<i class="fa-solid fa-sun text-2xl"></i>';
+    }
+
+    darkModeToggle.addEventListener('click', () => {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('darkMode', 'disabled');
+        darkModeToggle.innerHTML = '<i class="fa-solid fa-moon text-2xl"></i>';
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('darkMode', 'enabled');
+        darkModeToggle.innerHTML = '<i class="fa-solid fa-sun text-2xl"></i>';
+      }
+    });
+  </script>
+
+
+<script>
+  // الموديلات
+const addModal = document.getElementById('addModal');       // تأكد من وجود موديل الإضافة بالصفحة
+const editModal = document.getElementById('editModal');     // تأكد من وجود موديل التعديل بالصفحة
+const viewModal = document.getElementById('viewModal');     // موديل العرض
+
+// أزرار فتح الإضافة (مثلاً زر "إضافة")
+function openAddModal() {
+  addModal.classList.remove('hidden');
+}
+
+function closeAddModal() {
+  addModal.classList.add('hidden');
+  addForm.reset(); // إعادة تعيين النموذج عند الإغلاق
+}
+
+// فتح موديل التعديل مع ملء البيانات
+function openEditModal(row) {
+  editModal.classList.remove('hidden');
+  const cells = row.querySelectorAll('td');
+  
+  document.getElementById('editProjectName').value = cells[1].textContent.trim();
+  document.getElementById('editProjectManager').value = cells[2].textContent.trim();
+  document.getElementById('editProjectField').value = cells[3].textContent.trim();
+  document.getElementById('editStartDate').value = cells[4].textContent.trim();
+  document.getElementById('editEndDate').value = cells[5].textContent.trim();
+  document.getElementById('editProjectStatus').value = cells[6].textContent.trim();
+}
+
+function closeEditModal() {
+  editModal.classList.add('hidden');
+  editForm.reset();
+}
+
+// فتح موديل العرض (قراءة فقط)
+function openViewModal(row) {
+  viewModal.classList.remove('hidden');
+  const cells = row.querySelectorAll('td');
+
+  document.getElementById('viewProjectName').textContent = cells[1].textContent.trim();
+  document.getElementById('viewProjectManager').textContent = cells[2].textContent.trim();
+  document.getElementById('viewProjectField').textContent = cells[3].textContent.trim();
+  document.getElementById('viewStartDate').textContent = cells[4].textContent.trim();
+  document.getElementById('viewEndDate').textContent = cells[5].textContent.trim();
+  document.getElementById('viewProjectStatus').textContent = cells[6].textContent.trim();
+}
+
+function closeViewModal() {
+  viewModal.classList.add('hidden');
+}
+
+// ربط أزرار الجدول للأحداث
+document.querySelectorAll('tbody tr').forEach(row => {
+  // زر التعديل (لون أخضر)
+  const editBtn = row.querySelector('button.text-green-600');
+  if (editBtn) {
+    editBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      openEditModal(row);
+    });
+  }
+
+  // زر الحذف (لون أحمر) — يمكنك إضافة وظيفة الحذف هنا إذا أردت
+
+  // زر العرض (لون أزرق)
+  const viewBtn = row.querySelector('button.text-blue-600');
+  if (viewBtn) {
+    viewBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      openViewModal(row);
+    });
+  }
+});
+
+// افتراضياً، افترض أن لديك أزرار إغلاق داخل كل موديل مثل:
+// <button onclick="closeAddModal()">إغلاق</button>
+// <button onclick="closeEditModal()">إغلاق</button>
+// <button onclick="closeViewModal()">إغلاق</button>
+
+// مثال على فتح موديل الإضافة من زر في الصفحة
+const addBtn = document.querySelector('button[onclick="openModal(\'add\')"]');
+if(addBtn){
+  addBtn.addEventListener('click', e => {
+    openAddModal();
+  });
+}
+
+// مثال لمنع غلق الموديل عند الضغط داخل محتوى الموديل
+[addModal, editModal, viewModal].forEach(modal => {
+  if(modal){
+    modal.addEventListener('click', () => closeModalById(modal.id));
+    modal.querySelector('div').addEventListener('click', e => e.stopPropagation());
+  }
+});
+
+function closeModalById(id){
+  if(id === 'addModal') closeAddModal();
+  else if(id === 'editModal') closeEditModal();
+  else if(id === 'viewModal') closeViewModal();
+}
+
+</script>
+
+
+<script>
+  const filterBtn = document.getElementById('filterBtn');
+  const filterMenu = document.getElementById('filterMenu');
+
+  // إظهار وإخفاء القائمة
+  filterBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    filterMenu.classList.toggle('hidden');
+  });
+
+  // إغلاق القائمة إذا تم الضغط خارجها
+  document.addEventListener('click', e => {
+    if (!filterMenu.contains(e.target) && !filterBtn.contains(e.target)) {
+      filterMenu.classList.add('hidden');
+    }
+  });
+
+  function applyFilter() {
+    const dateFromFilter = document.getElementById('filterDateFrom').value;
+    const dateToFilter = document.getElementById('filterDateTo').value;
+    const statusFilter = document.getElementById('filterStatus').value;
+    const departmentFilter = document.getElementById('filterDepartment').value;
+
+    const table = document.getElementById('projectsTable');
+    const tbody = table.tBodies[0];
+    const rows = Array.from(tbody.rows);
+
+    rows.forEach(row => {
+      const domain = row.cells[3].textContent.trim();
+      const startDateStr = row.cells[4].textContent.trim(); // بصيغة DD-MM-YYYY
+      const endDateStr = row.cells[5].textContent.trim();
+      const status = row.cells[6].textContent.trim();
+
+      function parseDate(str) {
+        if (!str) return null;
+        const parts = str.split('-');
+        return new Date(parts[2], parts[1] - 1, parts[0]); // يوم-شهر-سنة
+      }
+
+      const startDate = parseDate(startDateStr);
+      const endDate = parseDate(endDateStr);
+
+      const dateFromMatch = !dateFromFilter || (startDate && startDate >= new Date(dateFromFilter));
+      const dateToMatch = !dateToFilter || (endDate && endDate <= new Date(dateToFilter));
+      const statusMatch = statusFilter === '' || status === statusFilter;
+      const departmentMatch = departmentFilter === '' || domain === departmentFilter;
+
+      if (dateFromMatch && dateToMatch && statusMatch && departmentMatch) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    filterMenu.classList.add('hidden');
+  }
+
+  function clearFilter() {
+    document.getElementById('filterDateFrom').value = '';
+    document.getElementById('filterDateTo').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterDepartment').value = '';
+
+    const table = document.getElementById('projectsTable');
+    const tbody = table.tBodies[0];
+    Array.from(tbody.rows).forEach(row => row.style.display = '');
+
+    filterMenu.classList.add('hidden');
+  }
+</script>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const mainContent = document.getElementById('mainContent');
+
+  sidebar.addEventListener('mouseenter', () => {
+    mainContent.style.marginRight = '16rem'; // w-64 = 16rem
+  });
+
+  sidebar.addEventListener('mouseleave', () => {
+    mainContent.style.marginRight = '5rem'; // w-20 = 5rem
+  });
+</script>
+
+</body>
+</html>
